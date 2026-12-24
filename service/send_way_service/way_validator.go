@@ -37,6 +37,7 @@ var (
 		constant.MessageTypeGotify:          func() WayValidator { return &WayDetailGotify{} },
 		constant.MessageTypeDtalkWork:       func() WayValidator { return &WayDetailDtalkWork{} },
 		constant.MessageTypeDtalkDing:       func() WayValidator { return &WayDetailDtalkDing{} },
+		constant.MessageTypeDtalkRobot:      func() WayValidator { return &WayDetailDtalkRobot{} },
 	}
 	testerRegistry = map[string]func(interface{}) WayTester{
 		constant.MessageTypeEmail:           func(m interface{}) WayTester { return m.(*WayDetailEmail) },
@@ -55,6 +56,7 @@ var (
 		constant.MessageTypeGotify:          func(m interface{}) WayTester { return m.(*WayDetailGotify) },
 		constant.MessageTypeDtalkWork:       func(m interface{}) WayTester { return m.(*WayDetailDtalkWork) },
 		constant.MessageTypeDtalkDing:       func(m interface{}) WayTester { return m.(*WayDetailDtalkDing) },
+		constant.MessageTypeDtalkRobot:      func(m interface{}) WayTester { return m.(*WayDetailDtalkRobot) },
 	}
 )
 
@@ -493,6 +495,40 @@ func (w *WayDetailDtalkDing) Test() (string, string) {
 		return fmt.Sprintf("获取钉钉accessToken失败：%s", err), ""
 	}
 	return "", "钉钉DING凭据校验成功，机器人/权限需在发送时验证"
+}
+
+// WayDetailDtalkRobot 钉钉应用机器人渠道明细字段
+type WayDetailDtalkRobot struct {
+	ClientId     string `json:"client_id" validate:"required,max=100" label:"钉钉应用ClientId"`
+	ClientSecret string `json:"client_secret" validate:"required,max=100" label:"钉钉应用ClientSecret"`
+	AgentId      string `json:"agent_id" validate:"required,max=50" label:"应用AgentId"`
+	RobotCode    string `json:"robot_code" validate:"required,max=100" label:"机器人RobotCode"`
+	ApiHost      string `json:"api_host" validate:"max=200" label:"自定义API地址"`
+	ProxyURL     string `json:"proxy_url" validate:"max=200" label:"代理地址"`
+}
+
+func (w *WayDetailDtalkRobot) Validate(authJson string) (string, interface{}) {
+	var empty interface{}
+	err := json.Unmarshal([]byte(authJson), w)
+	if err != nil {
+		return "钉钉应用机器人参数反序列化失败！", empty
+	}
+	_, msg := app.CommonPlaygroundValid(*w)
+	return msg, w
+}
+
+func (w *WayDetailDtalkRobot) Test() (string, string) {
+	cli := message.DtalkRobot{
+		ClientId:     w.ClientId,
+		ClientSecret: w.ClientSecret,
+		RobotCode:    w.RobotCode,
+		ApiHost:      w.ApiHost,
+		ProxyURL:     w.ProxyURL,
+	}
+	if _, err := cli.GetToken(); err != nil {
+		return fmt.Sprintf("获取钉钉accessToken失败：%s", err), ""
+	}
+	return "", "钉钉应用机器人凭据校验成功，机器人/会话需在发送时验证"
 }
 
 // WayDetailQyWeiXinApp 企业微信自建应用渠道明细字段
