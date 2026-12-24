@@ -276,7 +276,8 @@ const getChannelIcon = (type: string) => {
     'Ntfy': Megaphone,
     'Gotify': ShieldCheck,
     'DtalkWork': Zap,
-    'DtalkDing': Zap
+    'DtalkDing': Zap,
+    'DtalkRobot': Zap
   }
   return map[type] || Send // Default icon
 }

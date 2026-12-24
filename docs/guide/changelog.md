@@ -2,6 +2,13 @@
 
 ## 2026
 
+### 2026.12.24
+- **新增钉钉应用机器人渠道（DtalkRobot）**
+  - 支持应用机器人发送群聊消息（openConversationId）
+  - 支持 text/markdown 消息、固定会话和动态接收者（群发）
+  - 支持自定义 API 地址和 HTTP/HTTPS/SOCKS5 代理
+  - 渠道测试可验证 ClientId/ClientSecret 并获取 accessToken
+
 ### 2026.10.20
 - **新增钉钉 DING 消息渠道（DtalkDing）**
   - 支持钉钉专业版/专属版 DING 接口，可发送应用内 DING、短信 DING、电话 DING

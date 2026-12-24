@@ -388,6 +388,36 @@ const CONSTANT = {
                 { value: '', col: 'to_user', desc: "接收成员ID (多个用 | 分隔)", label: '接收成员ID' },
             ],
         },
+        {
+            type: 'DtalkRobot',
+            label: '钉钉应用机器人',
+            dynamicRecipient: {
+                support: true,
+                field: 'open_conversation_id',
+                label: '群会话ID',
+                desc: '群会话 openConversationId (cid 开头)',
+            },
+            inputs: [
+                { subLabel: '应用ClientId', value: '', col: 'client_id', desc: "钉钉应用 ClientId（AppKey）" },
+                { subLabel: '应用ClientSecret', value: '', col: 'client_secret', desc: "钉钉应用 ClientSecret" },
+                { subLabel: '应用AgentId', value: '', col: 'agent_id', desc: "应用 AgentId" },
+                { subLabel: '机器人RobotCode', value: '', col: 'robot_code', desc: "应用机器人 RobotCode" },
+                { subLabel: '自定义API地址', value: '', col: 'api_host', desc: "可选，默认 https://api.dingtalk.com" },
+                { subLabel: '代理地址', value: '', col: 'proxy_url', desc: "可选，支持 HTTP/HTTPS/SOCKS5 代理" },
+                { subLabel: '渠道名', value: '', col: 'name', desc: "想要设置的渠道名字" },
+            ],
+            tips: {
+                text: "钉钉应用机器人说明",
+                desc: "使用钉钉应用机器人发送群聊消息。<br />1. 在钉钉开放平台创建企业内部应用，获取 ClientId/ClientSecret 和 AgentId，并创建应用机器人获取 RobotCode。<br />2. 需将机器人加入目标群聊，并获取群会话 openConversationId。<br />3. 支持 text 与 markdown 消息。<br />4. 支持 HTTP/HTTPS/SOCKS5 代理。"
+            },
+            taskInsRadios: [
+                { subLabel: 'text', content: 'text' },
+                { subLabel: 'markdown', content: 'markdown' },
+            ],
+            taskInsInputs: [
+                { value: '', col: 'open_conversation_id', desc: "群聊会话ID (cid 开头)", label: '群会话ID' },
+            ],
+        },
     ],
     API_VIEW_DATA: [
         { label: "curl", class: "language-shell line-numbers", code: "", func: ApiStrGenerate.getCurlString },
