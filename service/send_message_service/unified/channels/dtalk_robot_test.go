@@ -142,3 +142,39 @@ func TestDtalkRobotChannelSendUnifiedMissingConversationId(t *testing.T) {
 		t.Fatalf("SendUnified() error = %q, want missing conversation id error", errMsg)
 	}
 }
+
+func TestDtalkRobotChannelSendUnifiedAPIError(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/v1.0/oauth2/accessToken":
+			_, _ = io.WriteString(w, `{"accessToken":"tok-123","expireIn":7200}`)
+		case "/v1.0/robot/groupMessages/send":
+			w.WriteHeader(http.StatusBadRequest)
+			_, _ = io.WriteString(w, `{"code":"invalid.resource.not.found","message":"robot 不存在"}`)
+		default:
+			t.Errorf("unexpected path: %s", r.URL.Path)
+		}
+	}))
+	defer server.Close()
+
+	channel := NewDtalkRobotChannel()
+	auth := &send_way_service.WayDetailDtalkRobot{
+		ClientId:     "client-id",
+		ClientSecret: "client-secret",
+		RobotCode:    "robot-code",
+		ApiHost:      server.URL,
+	}
+	ins := models.SendTasksIns{
+		WayType:     constant.MessageTypeDtalkRobot,
+		ContentType: constant.FormatTypeText,
+		Config:      `{"open_conversation_id":"cid-123"}`,
+	}
+
+	res, errMsg := channel.SendUnified(auth, ins, &UnifiedMessageContent{Text: "正文"})
+	if res != "" {
+		t.Fatalf("SendUnified() response = %q, want empty so caller marks send as failed", res)
+	}
+	if !strings.Contains(errMsg, "invalid.resource.not.found") {
+		t.Fatalf("SendUnified() error = %q, want DingTalk code", errMsg)
+	}
+}

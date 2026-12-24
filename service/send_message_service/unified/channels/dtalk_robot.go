@@ -50,20 +50,16 @@ func (c *DtalkRobotChannel) SendUnified(msgObj interface{}, ins models.SendTasks
 	}
 
 	var res []byte
-	var errMsg string
 	if contentType == FormatTypeText {
 		res, err = cli.SendTextMessage(config.OpenConversationId, formattedContent)
-		if err != nil {
-			errMsg = fmt.Sprintf("发送失败：%s", err.Error())
-		}
 	} else if contentType == FormatTypeMarkdown {
 		res, err = cli.SendMarkdownMessage(config.OpenConversationId, content.Title, formattedContent)
-		if err != nil {
-			errMsg = fmt.Sprintf("发送失败：%s", err.Error())
-		}
 	} else {
-		errMsg = fmt.Sprintf("未知的钉钉应用机器人发送内容类型：%s", contentType)
+		return "", fmt.Sprintf("未知的钉钉应用机器人发送内容类型：%s", contentType)
 	}
 
-	return string(res), errMsg
+	if err != nil {
+		return "", fmt.Sprintf("发送失败：%s", err.Error())
+	}
+	return string(res), ""
 }
