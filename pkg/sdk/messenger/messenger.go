@@ -49,6 +49,7 @@ const (
 	ChannelGotify          = channels.ChannelGotify
 	ChannelDtalkWork       = channels.ChannelDtalkWork
 	ChannelDtalkDing       = channels.ChannelDtalkDing
+	ChannelDtalkRobot      = channels.ChannelDtalkRobot
 )
 
 // 重导出辅助函数
@@ -78,6 +79,7 @@ func init() {
 	RegisterChannel(ChannelGotify, func() Channel { return channels.NewGotifyChannel() })
 	RegisterChannel(ChannelDtalkWork, func() Channel { return channels.NewDtalkWorkSDKChannel() })
 	RegisterChannel(ChannelDtalkDing, func() Channel { return channels.NewDtalkDingSDKChannel() })
+	RegisterChannel(ChannelDtalkRobot, func() Channel { return channels.NewDtalkRobotSDKChannel() })
 	RegisterChannel(ChannelPushMe, func() Channel { return channels.NewPushMeChannel() })
 	RegisterChannel(ChannelCustom, func() Channel { return channels.NewCustomChannel() })
 	RegisterChannel(ChannelWeChatOFAccount, func() Channel { return channels.NewWeChatOFAccountChannel() })

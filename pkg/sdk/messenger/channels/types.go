@@ -74,4 +74,5 @@ const (
 	ChannelGotify          = "Gotify"
 	ChannelDtalkWork       = "DtalkWork"
 	ChannelDtalkDing       = "DtalkDing"
+	ChannelDtalkRobot      = "DtalkRobot"
 )

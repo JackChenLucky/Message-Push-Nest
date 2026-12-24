@@ -92,6 +92,17 @@ result, err := client.Send("Telegram", nil, &messenger.Message{
 | `api_host` | ❌ | 自定义 API 地址，默认 `https://api.dingtalk.com` |
 | `proxy_url` | ❌ | 代理地址 (http/https/socks5) |
 
+### DtalkRobot（钉钉应用机器人，群聊）
+| 参数 | 必填 | 说明 |
+|------|------|------|
+| `client_id` | ✅ | 钉钉应用 ClientId（AppKey） |
+| `client_secret` | ✅ | 钉钉应用 ClientSecret |
+| `agent_id` | ✅ | 应用 AgentId（仅存储，不参与发送） |
+| `robot_code` | ✅ | 应用机器人 RobotCode |
+| `open_conversation_id` | ✅ | 群会话 ID（openConversationId，cid 开头） |
+| `api_host` | ❌ | 自定义 API 地址，默认 `https://api.dingtalk.com` |
+| `proxy_url` | ❌ | 代理地址 (http/https/socks5) |
+
 ### QyWeiXin（企业微信）
 | 参数 | 必填 | 说明 |
 |------|------|------|
