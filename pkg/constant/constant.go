@@ -74,6 +74,7 @@ const (
 	MessageTypeGotify          = "Gotify"
 	MessageTypeDtalkWork       = "DtalkWork"
 	MessageTypeDtalkDing       = "DtalkDing"
+	MessageTypeDtalkRobot      = "DtalkRobot"
 )
 
 // 限制goroutine的最大数量
