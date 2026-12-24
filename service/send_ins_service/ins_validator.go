@@ -31,6 +31,7 @@ var insValidatorRegistry = map[string]func() InsValidator{
 	constant.MessageTypeGotify:          func() InsValidator { return &InsGotifyValidator{} },
 	constant.MessageTypeDtalkWork:       func() InsValidator { return &InsDtalkWorkValidator{} },
 	constant.MessageTypeDtalkDing:       func() InsValidator { return &InsDtalkDingValidator{} },
+	constant.MessageTypeDtalkRobot:      func() InsValidator { return &InsDtalkRobotValidator{} },
 }
 
 // checkAllowMultiRecip 检查是否启用了动态接收者模式
@@ -273,6 +274,27 @@ func (v *InsDtalkDingValidator) Validate(configJson string) (string, interface{}
 	}
 	if len(userIDs) > 200 {
 		return "接收成员ID数量不能超过200个", empty
+	}
+	return "", Config
+}
+
+// InsDtalkRobotValidator 钉钉应用机器人配置校验
+type InsDtalkRobotValidator struct{}
+
+func (v *InsDtalkRobotValidator) Validate(configJson string) (string, interface{}) {
+	var empty interface{}
+	var Config models.InsDtalkRobotConfig
+	err := json.Unmarshal([]byte(configJson), &Config)
+	if err != nil {
+		return "钉钉应用机器人配置反序列化失败！", empty
+	}
+
+	if checkAllowMultiRecip(configJson) && strings.TrimSpace(Config.OpenConversationId) == "" {
+		return "", Config
+	}
+
+	if strings.TrimSpace(Config.OpenConversationId) == "" {
+		return "请输入群会话ID", empty
 	}
 	return "", Config
 }

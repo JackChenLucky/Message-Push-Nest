@@ -91,6 +91,11 @@ type InsDtalkDingConfig struct {
 	ToUser string `json:"to_user" label:"接收成员ID"`
 }
 
+// InsDtalkRobotConfig 实例里面的钉钉应用机器人config
+type InsDtalkRobotConfig struct {
+	OpenConversationId string `json:"open_conversation_id" label:"群会话ID"`
+}
+
 // ManyAddTaskIns 批量添加实例
 func ManyAddTaskIns(taskIns []SendTasksIns) error {
 	tx := db.Begin()

@@ -65,3 +65,56 @@ func TestInsDtalkDingValidator(t *testing.T) {
 		})
 	}
 }
+
+func TestInsDtalkRobotValidator(t *testing.T) {
+	cases := []struct {
+		name    string
+		config  string
+		wantErr string
+	}{
+		{
+			name:   "fixed valid",
+			config: `{"open_conversation_id":"cid-123"}`,
+		},
+		{
+			name:    "fixed empty",
+			config:  `{"open_conversation_id":""}`,
+			wantErr: "群会话ID",
+		},
+		{
+			name:    "whitespace",
+			config:  `{"open_conversation_id":"  "}`,
+			wantErr: "群会话ID",
+		},
+		{
+			name:   "dynamic empty",
+			config: `{"open_conversation_id":"","allowMultiRecip":true}`,
+		},
+		{
+			name:    "invalid json",
+			config:  `{`,
+			wantErr: "反序列化失败",
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			validator := &InsDtalkRobotValidator{}
+			msg, obj := validator.Validate(tc.config)
+
+			if tc.wantErr == "" {
+				if msg != "" {
+					t.Fatalf("Validate() returned error: %s", msg)
+				}
+				if _, ok := obj.(models.InsDtalkRobotConfig); !ok {
+					t.Fatalf("Validate() returned %T, want models.InsDtalkRobotConfig", obj)
+				}
+				return
+			}
+
+			if !strings.Contains(msg, tc.wantErr) {
+				t.Fatalf("Validate() error = %q, want it to contain %q", msg, tc.wantErr)
+			}
+		})
+	}
+}
