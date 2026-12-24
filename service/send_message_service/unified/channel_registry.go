@@ -34,6 +34,7 @@ const (
 	MessageTypeGotify          = channels.MessageTypeGotify
 	MessageTypeDtalkWork       = channels.MessageTypeDtalkWork
 	MessageTypeDtalkDing       = channels.MessageTypeDtalkDing
+	MessageTypeDtalkRobot      = channels.MessageTypeDtalkRobot
 )
 
 // ChannelRegistry 渠道注册表
@@ -115,6 +116,7 @@ func GetGlobalChannelRegistry() *ChannelRegistry {
 		globalChannelRegistry.Register(channels.NewGotifyChannel())
 		globalChannelRegistry.Register(channels.NewDtalkWorkChannel())
 		globalChannelRegistry.Register(channels.NewDtalkDingChannel())
+		globalChannelRegistry.Register(channels.NewDtalkRobotChannel())
 	})
 	return globalChannelRegistry
 }

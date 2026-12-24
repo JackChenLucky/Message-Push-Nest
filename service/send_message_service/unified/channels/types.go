@@ -26,6 +26,7 @@ const (
 	MessageTypeGotify          = constant.MessageTypeGotify
 	MessageTypeDtalkWork       = constant.MessageTypeDtalkWork
 	MessageTypeDtalkDing       = constant.MessageTypeDtalkDing
+	MessageTypeDtalkRobot      = constant.MessageTypeDtalkRobot
 )
 
 // UnifiedMessageContent 统一的消息内容结构

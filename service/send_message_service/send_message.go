@@ -450,6 +450,7 @@ func (sm *SendMessageService) supportsDynamicRecipient(wayType string) bool {
 		constant.MessageTypeQyWeiXinApp:     true,
 		constant.MessageTypeDtalkWork:       true,
 		constant.MessageTypeDtalkDing:       true,
+		constant.MessageTypeDtalkRobot:      true,
 		// 可以继续添加其他支持动态接收者的渠道
 	}
 	return supportedTypes[wayType]
@@ -497,6 +498,8 @@ func (sm *SendMessageService) modifyInsRecipient(ins models.SendTasksIns, recipi
 			config["to_user"] = recipient
 		} else if wayType == constant.MessageTypeDtalkDing {
 			config["to_user"] = recipient
+		} else if wayType == constant.MessageTypeDtalkRobot {
+			config["open_conversation_id"] = recipient
 		} else {
 			config["to_account"] = recipient
 		}
