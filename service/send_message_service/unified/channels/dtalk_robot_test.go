@@ -97,6 +97,52 @@ func TestDtalkRobotChannelSendUnifiedMarkdown(t *testing.T) {
 	}
 }
 
+func TestDtalkRobotChannelSendUnifiedMarkdownPrefersMarkdown(t *testing.T) {
+	var got struct {
+		MsgKey   string `json:"msgKey"`
+		MsgParam string `json:"msgParam"`
+	}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/v1.0/oauth2/accessToken":
+			_, _ = io.WriteString(w, `{"accessToken":"tok-123","expireIn":7200}`)
+		case "/v1.0/robot/groupMessages/send":
+			if err := json.NewDecoder(r.Body).Decode(&got); err != nil {
+				t.Errorf("decode groupMessages body: %v", err)
+			}
+			_, _ = io.WriteString(w, `{"processQueryKey":"pqk-1"}`)
+		default:
+			t.Errorf("unexpected path: %s", r.URL.Path)
+		}
+	}))
+	defer server.Close()
+
+	channel := NewDtalkRobotChannel()
+	auth := &send_way_service.WayDetailDtalkRobot{
+		ClientId:     "client-id",
+		ClientSecret: "client-secret",
+		RobotCode:    "robot-code",
+		ApiHost:      server.URL,
+	}
+	ins := models.SendTasksIns{
+		WayType:     constant.MessageTypeDtalkRobot,
+		ContentType: constant.FormatTypeMarkdown,
+		Config:      `{"open_conversation_id":"cid-123"}`,
+	}
+	// 任务模式下 Text 与 Markdown 会同时填充，markdown 实例应优先按 markdown 发送
+	content := &UnifiedMessageContent{Title: "标题", Text: "纯文本正文", Markdown: "**Markdown正文**"}
+
+	if _, errMsg := channel.SendUnified(auth, ins, content); errMsg != "" {
+		t.Fatalf("SendUnified() error = %q", errMsg)
+	}
+	if got.MsgKey != "sampleMarkdown" {
+		t.Errorf("msgKey = %q, want sampleMarkdown", got.MsgKey)
+	}
+	if !strings.Contains(got.MsgParam, "**Markdown正文**") {
+		t.Errorf("msgParam = %q, want it to contain markdown content", got.MsgParam)
+	}
+}
+
 func TestDtalkRobotChannelSendUnifiedEmptyContent(t *testing.T) {
 	channel := NewDtalkRobotChannel()
 	auth := &send_way_service.WayDetailDtalkRobot{

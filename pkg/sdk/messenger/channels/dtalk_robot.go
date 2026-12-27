@@ -8,7 +8,7 @@ import (
 type DtalkRobotSDKChannel struct{ *BaseChannel }
 
 func NewDtalkRobotSDKChannel() Channel {
-	return &DtalkRobotSDKChannel{NewBaseChannel(ChannelDtalkRobot, []string{FormatTypeText, FormatTypeMarkdown})}
+	return &DtalkRobotSDKChannel{NewBaseChannel(ChannelDtalkRobot, []string{FormatTypeMarkdown, FormatTypeText})}
 }
 
 func (c *DtalkRobotSDKChannel) Send(config ChannelConfig, msg *Message) (*Result, error) {

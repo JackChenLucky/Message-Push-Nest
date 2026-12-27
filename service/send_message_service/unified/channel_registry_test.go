@@ -22,7 +22,7 @@ func TestDtalkRobotChannelRegistered(t *testing.T) {
 		t.Fatal("DtalkRobot channel is not registered")
 	}
 
-	if got := channel.GetSupportedFormats(); !reflect.DeepEqual(got, []string{"text", "markdown"}) {
-		t.Fatalf("DtalkRobot supported formats = %#v, want [text markdown]", got)
+	if got := channel.GetSupportedFormats(); !reflect.DeepEqual(got, []string{"markdown", "text"}) {
+		t.Fatalf("DtalkRobot supported formats = %#v, want [markdown text]", got)
 	}
 }

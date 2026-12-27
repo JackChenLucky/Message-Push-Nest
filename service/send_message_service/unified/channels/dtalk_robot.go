@@ -12,7 +12,7 @@ import (
 type DtalkRobotChannel struct{ *BaseChannel }
 
 func NewDtalkRobotChannel() *DtalkRobotChannel {
-	return &DtalkRobotChannel{BaseChannel: NewBaseChannel(MessageTypeDtalkRobot, []string{FormatTypeText, FormatTypeMarkdown})}
+	return &DtalkRobotChannel{BaseChannel: NewBaseChannel(MessageTypeDtalkRobot, []string{FormatTypeMarkdown, FormatTypeText})}
 }
 
 func (c *DtalkRobotChannel) SendUnified(msgObj interface{}, ins models.SendTasksIns, content *UnifiedMessageContent) (string, string) {
